@@ -58,8 +58,8 @@
 - المصدر الرسمي الوحيد: `github.com/mahgrowth/mh-shaheen` · أي نسخة من مكان ثاني، حتى لو بنفس الاسم، ممكن تكون معدّلة وما فيها بوابة الموافقات
 - Anthropic ما تراجع الـplugins اللي تنضاف من رابط أو ترتفع كملف، فتأكد من المصدر بنفسك
 - لو بترفع ملف zip (المسار ب): نزّله من صفحة Releases بالمستودع الرسمي بس، وطابق بصمته مع `SHA256SUMS.txt` بنفس الصفحة قبل الرفع
-  - Mac: `shasum -a 256 mh-shaheen-0.1.0.zip`
-  - Windows (PowerShell): `Get-FileHash mh-shaheen-0.1.0.zip -Algorithm SHA256`
+  - Mac: `shasum -a 256 mh-shaheen-0.1.1.zip`
+  - Windows (PowerShell): `Get-FileHash mh-shaheen-0.1.1.zip -Algorithm SHA256`
 - التحديثات: خلّ «Sync automatically» مطفي، وحدّث بنفسك بعد ما تقرا ملاحظات الإصدار
 
 **أول خطوة بعد التركيب:** سوّ مجلد اسمه «شركتي» واختاره، وقل «ابدأ» · الـCEO يبدأ جلسة التعارف

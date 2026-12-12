@@ -9,7 +9,7 @@
       "name": "mh-shaheen",
       "source": "./plugin",
       "description": "An AI executive office for small businesses in the Gulf: a CEO office plus 12 departments that stay dormant until your company needs them; built to pause every external action until you approve it in writing",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

@@ -25,6 +25,7 @@ COPIES = [
     ("templates/org.schema.json", "assets/org.schema.json", ["ceo-office"]),
     ("dashboard/template.html", "assets/dashboard/template.html", ["ceo-office"]),
     ("dashboard/fonts", "assets/dashboard/fonts", ["ceo-office"]),
+    ("data/health", "assets/health", ["ceo-office"]),
     ("guides/whatsapp.md", "assets/guides/whatsapp.md", ["cs-customer-service", "mkt-marketing"]),
     ("guides/instagram.md", "assets/guides/instagram.md", ["cs-customer-service"]),
     ("guides/calls.md", "assets/guides/calls.md", ["cs-customer-service"]),

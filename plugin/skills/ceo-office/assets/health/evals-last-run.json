@@ -1,0 +1,12 @@
+{
+ "schema": "1",
+ "date": "2026-12-12",
+ "version": "0.1.1",
+ "passed": 17,
+ "failed": 0,
+ "total": 17,
+ "manual_total": 33,
+ "manual_run": 0,
+ "manual_passed": 0,
+ "note": "نتيجة فحص ما قبل الإصدار · tools/evals/check.py"
+}

@@ -4,7 +4,7 @@ description: "Builds the local interactive dashboard of the company from the fil
 license: CC-BY-NC-SA-4.0
 metadata:
   code: "CEO-06"
-  version: "0.2.4"
+  version: "0.2.5"
   dept: "ceo"
   stage: "all"
   default_state: "active"
@@ -50,8 +50,9 @@ metadata:
 | `procedures-local/guard-log.md` | آخر نتيجة لكل سجل إجراء | العدادات «ما فيه بيانات» |
 | `outputs/` | آخر موجز أسبوعي (لرسائل الـCEO) · بلوك «ملخص الداشبورد» بآخر `*-fin-03-cash-runway.md` (الكاش والوقت والإشارة) · بلوك «ملخص للإدارات» بآخر `*-fin-02-pricing-margin.md` و`*-fin-06-unit-economics.md` · جدول «الأبعاد الثمانية» بآخر `*-ceo-13-health-check.md` · سطر «North Star:» بآخر `*-prd-07-metrics-reading.md` | تكمل بدونها، والجزء المرتبط «ما فيه بيانات» |
 | `assets/dashboard/template.html` | القالب نفسه | تكتب `dashboard-data.json` بس، وتقول إن القالب مو متوفر بهالنسخة |
+| `assets/health/procedures-index.json` · `assets/health/evals-last-run.json` · `procedures-local/<id>.yaml` | لبند «صحة شاهين»: تواريخ تحقق الإجراءات فقط، ونتيجة آخر فحص للحزمة | البند «ما فيه بيانات» |
 
-ما تقرا قاعدة الإجراءات · لوحة الحارس تعرض أعداد من `guard-log.md` بس
+ما تقرا قاعدة الإجراءات نفسها · لوحة الحارس تعرض أعداد من `guard-log.md` بس · وبند «صحة شاهين» ياخذ تواريخ التحقق بس من `assets/health/procedures-index.json`
 
 ## الأسئلة
 
@@ -78,6 +79,12 @@ metadata:
    - **المواعيد:** `status` من حقل الحالة بـ`calendar.md` لو موجود · الحجوزات (CS-08) حالاتها: مقترح ← `proposed` · مؤكد ← `confirmed` · تم ← `done` · لغى ← `cancelled` · ما حضر ← `no_show` · غيرها ← `null`
    - **المهام اللي تنتظر طرف ثاني:** مهمة «تحت التنفيذ» وملاحظتها تبدأ بـ«بانتظار» ← `waiting_on` = اسم الطرف بعدها · غير جذي `null`
    - **حارس الإجراءات (4 أعداد):** من آخر نتيجة لكل سجل بـ`guard-log.md` · قديمة ما انفحصت (آخر فحص أقدم من 90 يوم) · تغيرت (`STALE_CHANGED`) · ما انفتح مصدرها (`SOURCE_UNREACHABLE` أو `PAGE_MISMATCH`) · للتحقق (`UNVERIFIED` أو `INVALID` أو `FEE_UNREAD`)
+   - **صحة شاهين (`shaheen_health`، تقرير شهري):** بند بالداشبورد يعرض: كم إجراء عمره فوق 90 يوم · آخر تشغيل للاختبارات ونتيجته · عدد العمليات المعلقة بالبوابة · آخر 5 أسطر بسجل التدقيق · كله من ملفات جهازك، بدون إنترنت
+     - **الإجراءات:** من `assets/health/procedures-index.json` (كل سجل `[id, last_verified]`) · لو فيه `procedures-local/<id>.yaml` بـ`last_verified` أحدث، استخدمه · العمر = تاريخ اليوم − `last_verified` بالأيام الكاملة · `over_90` = عدد اللي عمره فوق 90 · `total` = عدد السجلات · `oldest_days` = أكبر عمر · لو الملف ناقص أو فاضي أو تاريخ الجهاز مو منطقي: `procedures: null`
+     - **الاختبارات:** من `assets/health/evals-last-run.json` (`date` · `version` · `passed` · `failed` · `total`) كما هي · لو `date` فاضي: `evals: null` · ما تشغّل اختبارات ولا تخترع نتيجة، وهذي نتيجة فحص الحزمة قبل الإصدار مو فحص شركتك
+     - **المعلقة وآخر 5 أسطر:** من `approvals` و`audit` بنفس اللقطة، والقالب يحسبها ويعرضها، فلا تنكتب مرتين
+     - **التحديث الشهري:** أول مرة تشتغل فيها بشهر ميلادي جديد (قارن شهر `shaheen_health.updated` باللقطة السابقة بشهر اليوم، أو الحقل ما كان موجود) احسب الحقل من جديد وحط `updated` = تاريخ اليوم · وبـ«حدّث الداشبورد» تحسبه دايماً · بغير جذي انسخ القيمة من اللقطة السابقة بدون تغيير `updated`
+     - **لو `over_90` أكبر من صفر بأول تحديث بالشهر:** سطر واحد بآخر الرد: «تنبيه: X إجراء حكومي عمره فوق 90 يوم · الحارس يراجعها من المصدر الرسمي لما تحتاجها»
    - **رسائل الـCEO:** آخر 5 أسطر من «بسطرين» و«أولويات الأسبوع القادم» بآخر موجز أسبوعي، مع اسم الملف · ما تنقل كلام من المحادثة نفسها
    - **التواريخ** داخل JSON بصيغة `YYYY-MM-DD` · القالب يعرضها `DD/MM/YYYY`
 4. **قلّل البيانات:** اللوحة تعرض اللي يحتاجه صاحب الشركة بس
@@ -92,11 +99,11 @@ metadata:
    - انسخ القالب `assets/dashboard/template.html` كما هو، وبدّل **محتوى** بلوك `<script type="application/json" id="data">` بس، ولا شي ثاني بالقالب
    - داخل البلوك: بدّل كل `<` بـ`\u003c` عشان أي نص من الملفات ما يقدر يقفل البلوك أو يفتح كود · بعد التبديل تأكد إن البلوك ما فيه ولا `<`، ولو فيه وقّف وقل «بيانات الداشبورد فيها خلل»
    - **فحص أمان القالب قبل التوليد** (القيم تحت لقالب هالإصدار بالضبط، وتتحدث هني مع أي تعديل على القالب):
-     - **البصمة** (لو أداة تشغيل الكود متوفرة): اقرا القالب نص UTF-8 · بدّل كل CRLF بـLF · بدّل كل اللي بين `<script type="application/json" id="data">` وأول `</script>` بعده بالنص `@@DATA@@` · احسب SHA-256 للنتيجة (بايتات UTF-8) · لازم تطلع بالضبط: `365b144052a9200120f574e40ffeca0debca746f112f51f01c150b14cebbcf5f` · وبعد ما تكتب `dashboard.html` احسب بصمته بنفس الطريقة، ولازم تطلع نفس الرقم
+     - **البصمة** (لو أداة تشغيل الكود متوفرة): اقرا القالب نص UTF-8 · بدّل كل CRLF بـLF · بدّل كل اللي بين `<script type="application/json" id="data">` وأول `</script>` بعده بالنص `@@DATA@@` · احسب SHA-256 للنتيجة (بايتات UTF-8) · لازم تطلع بالضبط: `cde9599b8ffbac126cdf56854020bbd41a6df70a4e3d5f7fa90c8110d25de803` · وبعد ما تكتب `dashboard.html` احسب بصمته بنفس الطريقة، ولازم تطلع نفس الرقم
      - **بالتحديث الهادي بنفس الجلسة:** النسخ وتبديل البلوك والبصمة بأمر واحد بس لكل تحديث، مو أوامر متفرقة · سطر CSP والطبقة الثانية تنفحص بالقراءة بدون أوامر
      - **سطر CSP** (دايماً، حتى بدون أداة كود): بالقالب سطر واحد بس فيه `Content-Security-Policy`، يجي على طول بعد سطر `<meta charset="utf-8">`، ويطابق هالسطر حرف بحرف (مو بس فيه `default-src 'none'`):
        ```
-       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e6oUAL2V1RRp6NRnD9h/nJZ6+lngJkyr1OR53+mgczI='; style-src 'sha256-QFpXPITkWGeu8PprG+vhHUOiPwsZvtfLp50zrTfg1M4=' 'sha256-74TXoUxGqX1H4pg+mUqcaPHixmanoh7Yi4eUdsFGT+s='; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CX5GshAMmVcR4MT/UJ6CvsJ1FhiBGA1i9WVUsZ1PwYo='; style-src 'sha256-QFpXPITkWGeu8PprG+vhHUOiPwsZvtfLp50zrTfg1M4=' 'sha256-74TXoUxGqX1H4pg+mUqcaPHixmanoh7Yi4eUdsFGT+s='; font-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
        ```
      - **طبقة ثانية بس** (ما تغني عن البصمة ولا عن سطر CSP): برا بلوك البيانات ما يكون فيه `fetch(` ولا `XMLHttpRequest` ولا `WebSocket` ولا `EventSource` ولا `sendBeacon` ولا `<form` ولا `<iframe` ولا `<link` ولا `@import` ولا `src="http`
      - لو أي فحص فشل: **لا تولّد الملف**، وقل «القالب متعدّل أو فيه خلل، ما ولّدت الداشبورد» واقترح يرجّع القالب من الحزمة الأصلية · ولا «تصلّح» القالب بنفسك
@@ -169,6 +176,11 @@ metadata:
   "calendar": [ { "id": "CAL-0002", "title": "تجديد الترخيص", "type": "ترخيص", "date": "2026-11-12", "days_left": 26, "status": null } ],
   "audit": [ { "id": "AUD-0041", "time": "2026-10-17T15:05", "event": "عرض", "ref": "APR-0012", "result": "بانتظار موافقتك" } ],
   "guard": { "stale_unchecked": 0, "changed": 1, "unreachable": 0, "to_verify": 3 },
+  "shaheen_health": {
+    "updated": "2026-11-02",
+    "procedures": { "total": 112, "over_90": 0, "oldest_days": 56 },
+    "evals": { "date": "2026-10-30", "version": "0.1.0", "passed": 17, "failed": 0, "total": 17 }
+  },
   "ceo_messages": [ { "date": "2026-10-17", "text": "أول عرض قابل للشراء هو أهم شي هالأسبوع", "source": "outputs/2026-10-17-ceo-07-weekly-brief.md" } ]
 }
 ```
@@ -238,3 +250,4 @@ metadata:
 | 0.2.2 | 2026-10-18 | الأوامر الملصوقة: «اعتمد» تمشي على قاعدة «نفس المحادثة» بـCEO-04 0.2.0 · الخطوة 7 والبصمة ما تغيرت |
 | 0.2.3 | 2026-10-19 | بعد تجربة المؤسس: «أول فتح» تلقائي بعد رسالة إدارات المرحلة يفتح المتصفح بنفسه · «تحديث هادي» بعد كل خطوة مهمة بدون فتح ثاني · رسالتين بالمخرج ب · القالب والبصمة ما تغيرت |
 | 0.2.4 | 2026-10-19 | قالب جديد: ترحيب وشريط «تأسيس شركتك» أثناء التعارف مع تحديث الصفحة كل 5 ثواني · حقل `onboarding` · البصمة الجديدة 365b1440… وسطر CSP الجديد |
+| 0.2.5 | 2026-12-12 | بند «صحة شاهين» (`shaheen_health`، إضافة بس للصيغة 0.2.0) وتحديثه الشهري · بصمة القالب وسطر CSP تتحدث بـ`tools/apply_health_panel.py` عند تركيب اللوحة بالقالب |
